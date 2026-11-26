@@ -2,7 +2,7 @@
 
 A multi-agent AI research assistant that transforms a research topic into a structured, cited report through specialized analyst personas, human feedback, parallel research workflows, and web search.
 
-Built using **Python, LangGraph, LangChain, OpenAI, Tavily, and LangGraph Studio**.
+Built using **Python, LangGraph, LangChain, Groq, Tavily, and LangGraph Studio**.
 
 ---
 
@@ -112,7 +112,8 @@ The workflow produces a structured Markdown research report containing the findi
 | Python | Core programming language |
 | LangGraph | Graph-based workflow orchestration, state management, routing, parallel execution, and human-in-the-loop workflows |
 | LangChain | LLM integration, messages, prompts, and structured outputs |
-| OpenAI | Language model powering analyst generation, interviews, and synthesis |
+| Groq | LLM inference provider powering analyst generation, interviews, and report synthesis |
+| OpenAI GPT-OSS 120B | Language model accessed through Groq for research and report generation |
 | Tavily | Web search and research retrieval |
 | Pydantic | Structured data validation and analyst schemas |
 | LangGraph Studio | Visualizing, debugging, and interacting with the graph |
@@ -143,26 +144,31 @@ This project explores practical AI engineering concepts, including:
 ## 📂 Project Structure
 
 ```text
-Research-Assistant/
+Langgraph-research-multiagent-system/
 │
 ├── src/
-│   ├── graph.py
-│   ├── state.py
-│   ├── nodes.py
-│   ├── prompts.py
-│   ├── models.py
-│   ├── schemas.py
-│   ├── tools.py
-│   └── ...
+│   ├── __init__.py
+│   ├── agent.py
+│   ├── answering_questions.py
+│   ├── deep_agent.py
+│   │
+│   └── utils/
+│       ├── __init__.py
+│       ├── edges.py
+│       ├── models.py
+│       ├── nodes.py
+│       ├── objects.py
+│       ├── prompts.py
+│       ├── states.py
+│       └── tools.py
 │
-├── .env
 ├── .gitignore
 ├── langgraph.json
-├── requirements.txt
+├── main.py
+├── pyproject.toml
+├── uv.lock
 └── README.md
 ```
-
-> The project structure may evolve as the implementation develops.
 
 ---
 
@@ -171,9 +177,10 @@ Research-Assistant/
 ### Prerequisites
 
 - Python
-- OpenAI API key
+- Groq API key
 - Tavily API key
 - Git
+- uv
 - LangGraph CLI
 
 ### 1. Clone the repository
@@ -183,49 +190,33 @@ git clone https://github.com/Dishi-glitch/Langgraph-research-multiagent-system.g
 cd Langgraph-research-multiagent-system
 ```
 
-### 2. Create a virtual environment
+### 2. Install dependencies
+
+Install [uv](https://docs.astral.sh/uv/) if you haven't already.
 
 ```bash
-python -m venv .venv
+uv sync
 ```
 
-Activate it:
+This installs the dependencies defined in `pyproject.toml` and uses the lockfile to maintain reproducible dependency versions.
 
-**Windows PowerShell**
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-**macOS / Linux**
-
-```bash
-source .venv/bin/activate
-```
-
-### 3. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Configure environment variables
+### 3. Configure environment variables
 
 Create a `.env` file in the project root:
 
 ```env
-OPENAI_API_KEY=your_openai_api_key
+GROQ_API_KEY=your_groq_api_key
 TAVILY_API_KEY=your_tavily_api_key
 ```
 
 Never commit your `.env` file or expose API keys publicly.
 
-### 5. Run LangGraph
+### 4. Run LangGraph
 
-Start the LangGraph development server using the configuration provided in the repository:
+Start the LangGraph development server:
 
 ```bash
-langgraph dev
+uv run langgraph dev
 ```
 
 Open LangGraph Studio through the development server to inspect, visualize, and interact with the research graph.
@@ -272,8 +263,9 @@ It focuses on understanding how multiple agents, tools, state, human feedback, p
 
 ## 👩‍💻 Author
 
-**Dishi Neekhra**
+**Dishi Neekhra**  
 B.Tech IT | Aspiring AI/ML Engineer
+
 GitHub: [Dishi-glitch](https://github.com/Dishi-glitch)
 
 ---
